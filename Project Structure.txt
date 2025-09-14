@@ -1,0 +1,53 @@
+devops_quiz_app/
+├── app.py
+├── config.py
+├── requirements.txt
+├── static/
+│   ├── css/
+│   │   ├── style.css
+│   │   ├── dashboard.css
+│   │   └── auth.css
+│   ├── js/
+│   │   ├── script.js
+│   │   ├── chart.js
+│   │   └── quiz.js
+│   ├── images/
+│   │   ├── logo.png
+│   │   ├── hero-bg.jpg
+│   │   └── default-avatar.png
+│   └── uploads/
+│       └── (for profile pictures)
+├── templates/
+│   ├── base.html
+│   ├── index.html
+│   ├── auth/
+│   │   ├── login.html
+│   │   └── register.html
+│   ├── user/
+│   │   ├── dashboard.html
+│   │   ├── profile.html
+│   │   ├── quiz.html
+│   │   ├── results.html
+│   │   ├── history.html
+│   │   └── categories.html
+│   ├── admin/
+│   │   ├── dashboard.html
+│   │   ├── add_quiz.html
+│   │   ├── manage_quiz.html
+│   │   ├── analytics.html
+│   │   ├── users.html
+│   │   └── categories.html
+│   └── errors/
+│       ├── 404.html
+│       └── 500.html
+├── database/
+│   ├── schema.sql
+│   └── sample_data.sql
+├── utils/
+│   ├── helpers.py
+│   └── visualizations.py
+└── instance/
+    └── (database file)
+
+# On Windows:
+    venv\Scripts\activate

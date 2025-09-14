@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Quiz Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>{{ category.name }} Quiz</h1>
+            <p class="text-muted">{{ category.description }}</p>
+        </div>
+        <div class="text-end">
+            <div class="d-flex align-items-center">
+                <span class="me-2">Time:</span>
+                <div id="quiz-timer" class="fw-bold">00:00</div>
+            </div>
+            <small class="text-muted">{{ quizzes|length }} questions</small>
+        </div>
+    </div>
+
+    <!-- Quiz Navigation -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="d-flex flex-wrap gap-2">
+                {% for quiz in quizzes %}
+                <button class="btn btn-outline-primary quiz-nav-item" data-question="{{ quiz.id }}">
+                    {{ loop.index }}
+                </button>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Form -->
+    <form id="quiz-form" method="POST" action="{{ url_for('submit_quiz', category_id=category.id) }}">
+        {% for quiz in quizzes %}
+        <div class="card mb-4" id="question-{{ quiz.id }}">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Question {{ loop.index }}</h5>
+                <button type="button" class="btn btn-sm btn-outline-secondary review-btn" data-question="{{ quiz.id }}">
+                    <i class="fas fa-flag"></i> Mark for Review
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="quiz-question">
+                    {{ quiz.question }}
+                </div>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-question="{{ quiz.id }}">
+                        <input type="radio" name="question_{{ quiz.id }}" id="option1_{{ quiz.id }}" value="1" class="me-2">
+                        <label for="option1_{{ quiz.id }}">{{ quiz.option1 }}</label>
+                    </div>
+                    <div class="quiz-option" data-question="{{ quiz.id }}">
+                        <input type="radio" name="question_{{ quiz.id }}" id="option2_{{ quiz.id }}" value="2" class="me-2">
+                        <label for="option2_{{ quiz.id }}">{{ quiz.option2 }}</label>
+                    </div>
+                    <div class="quiz-option" data-question="{{ quiz.id }}">
+                        <input type="radio" name="question_{{ quiz.id }}" id="option3_{{ quiz.id }}" value="3" class="me-2">
+                        <label for="option3_{{ quiz.id }}">{{ quiz.option3 }}</label>
+                    </div>
+                    <div class="quiz-option" data-question="{{ quiz.id }}">
+                        <input type="radio" name="question_{{ quiz.id }}" id="option4_{{ quiz.id }}" value="4" class="me-2">
+                        <label for="option4_{{ quiz.id }}">{{ quiz.option4 }}</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        <!-- Submit Button -->
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="fas fa-paper-plane me-2"></i>Submit Quiz
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

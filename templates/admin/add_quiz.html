@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title mb-0">Add New Quiz</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="">
+                        {{ form.hidden_tag() }}
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form.category_id.label(class="form-label") }}
+                                    {{ form.category_id(class="form-select") }}
+                                    {% if form.category_id.errors %}
+                                        <div class="invalid-feedback">
+                                            {% for error in form.category_id.errors %}
+                                                <span>{{ error }}</span>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form.difficulty.label(class="form-label") }}
+                                    {{ form.difficulty(class="form-select") }}
+                                    {% if form.difficulty.errors %}
+                                        <div class="invalid-feedback">
+                                            {% for error in form.difficulty.errors %}
+                                                <span>{{ error }}</span>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            {{ form.question.label(class="form-label") }}
+                            {{ form.question(class="form-control", rows=4, placeholder="Enter the question") }}
+                            {% if form.question.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.question.errors %}
+                                        <span>{{ error }}</span>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form.option1.label(class="form-label") }}
+                                    {{ form.option1(class="form-control", placeholder="Option 1") }}
+                                    {% if form.option1.errors %}
+                                        <div class="invalid-feedback">
+                                            {% for error in form.option1.errors %}
+                                                <span>{{ error }}</span>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form.option2.label(class="form-label") }}
+                                    {{ form.option2(class="form-control", placeholder="Option 2") }}
+                                    {% if form.option2.errors %}
+                                        <div class="invalid-feedback">
+                                            {% for error in form.option2.errors %}
+                                                <span>{{ error }}</span>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form.option3.label(class="form-label") }}
+                                    {{ form.option3(class="form-control", placeholder="Option 3") }}
+                                    {% if form.option3.errors %}
+                                        <div class="invalid-feedback">
+                                            {% for error in form.option3.errors %}
+                                                <span>{{ error }}</span>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form.option4.label(class="form-label") }}
+                                    {{ form.option4(class="form-control", placeholder="Option 4") }}
+                                    {% if form.option4.errors %}
+                                        <div class="invalid-feedback">
+                                            {% for error in form.option4.errors %}
+                                                <span>{{ error }}</span>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form.correct_option.label(class="form-label") }}
+                                    {{ form.correct_option(class="form-select") }}
+                                    {% if form.correct_option.errors %}
+                                        <div class="invalid-feedback">
+                                            {% for error in form.correct_option.errors %}
+                                                <span>{{ error }}</span>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            {{ form.explanation.label(class="form-label") }}
+                            {{ form.explanation(class="form-control", rows=3, placeholder="Explanation for the correct answer") }}
+                        </div>
+
+                        <div class="form-group">
+                            {{ form.submit(class="btn btn-primary") }}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Quiz Categories</h1>
+        <div class="btn-group">
+            <button type="button" class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown">
+                <i class="fas fa-sort me-1"></i>Sort By
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Name (A-Z)</a></li>
+                <li><a class="dropdown-item" href="#">Name (Z-A)</a></li>
+                <li><a class="dropdown-item" href="#">Most Popular</a></li>
+                <li><a class="dropdown-item" href="#">Newest First</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="row">
+        {% for category in categories %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="category-card">
+                <img src="{{ url_for('static', filename='images/default-category.jpg') }}" alt="{{ category.name }}">
+                <div class="category-overlay">
+                    <h3 class="category-title">{{ category.name }}</h3>
+                    <p class="category-desc">{{ category.description }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="badge bg-light text-dark">
+                            <i class="fas fa-question-circle me-1"></i>
+                            {{ category.quizzes|length }} questions
+                        </span>
+                        <a href="{{ url_for('take_quiz', category_id=category.id) }}" class="category-action">
+                            Start Quiz
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if not categories %}
+    <div class="text-center py-5">
+        <i class="fas fa-folder-open fa-4x text-muted mb-3"></i>
+        <h3>No Categories Available</h3>
+        <p class="text-muted">Check back later for new quiz categories.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

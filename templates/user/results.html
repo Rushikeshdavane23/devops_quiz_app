@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- Results Card -->
+            <div class="card text-center">
+                <div class="card-header bg-success text-white">
+                    <h3 class="mb-0">Quiz Completed!</h3>
+                </div>
+                <div class="card-body py-5">
+                    <div class="results-score">
+                        {{ score }}/{{ total_questions }}
+                    </div>
+                    <div class="results-percentage display-4 text-primary mb-3">
+                        {{ (score/total_questions*100)|round(2) }}%
+                    </div>
+                    
+                    {% if score/total_questions >= 0.8 %}
+                    <div class="results-message text-success">
+                        <i class="fas fa-trophy fa-3x mb-3"></i>
+                        <h4>Excellent! You've mastered this topic.</h4>
+                    </div>
+                    {% elif score/total_questions >= 0.6 %}
+                    <div class="results-message text-primary">
+                        <i class="fas fa-star fa-3x mb-3"></i>
+                        <h4>Great job! You have a good understanding.</h4>
+                    </div>
+                    {% elif score/total_questions >= 0.4 %}
+                    <div class="results-message text-warning">
+                        <i class="fas fa-check-circle fa-3x mb-3"></i>
+                        <h4>Good effort! Keep practicing to improve.</h4>
+                    </div>
+                    {% else %}
+                    <div class="results-message text-danger">
+                        <i class="fas fa-lightbulb fa-3x mb-3"></i>
+                        <h4>Keep learning! Review the material and try again.</h4>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="mt-4">
+                        <a href="{{ url_for('take_quiz', category_id=category_id) }}" class="btn btn-primary me-2">
+                            <i class="fas fa-redo me-1"></i>Try Again
+                        </a>
+                        <a href="{{ url_for('categories') }}" class="btn btn-outline-primary me-2">
+                            <i class="fas fa-list me-1"></i>Browse Categories
+                        </a>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                            <i class="fas fa-home me-1"></i>Dashboard
+                        </a>
+                    </div>
+                </div>
+                <div class="card-footer text-muted">
+                    Your result has been saved to your history.
+                </div>
+            </div>
+
+            <!-- Performance Tips -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Performance Tips</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <i class="fas fa-book text-primary me-2"></i>
+                            Review the questions you got wrong to understand the concepts better.
+                        </li>
+                        <li class="list-group-item">
+                            <i class="fas fa-clock text-primary me-2"></i>
+                            Take your time to read each question carefully before answering.
+                        </li>
+                        <li class="list-group-item">
+                            <i class="fas fa-repeat text-primary me-2"></i>
+                            Practice regularly to improve your knowledge and speed.
+                        </li>
+                        <li class="list-group-item">
+                            <i class="fas fa-chart-line text-primary me-2"></i>
+                            Track your progress over time to identify areas for improvement.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
